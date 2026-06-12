@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════
+   TEMA CLARO (único)
+══════════════════════════════════════════ */
+:root {
+  --color-primary:                  #0f6b58;
+  --color-primary-container:        #a1f2d9;
+  --color-on-primary:               #e4fff4;
+  --color-secondary:                #43627d;
+  --color-secondary-container:      #cce5ff;
+  --color-tertiary:                 #625981;
+  --color-tertiary-container:       #dacefd;
+  --color-surface:                  #f6faf9;
+  --color-on-surface:               #2a3433;
+  --color-surface-container-low:    #eef5f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high:   #e0ebe8;
+  --color-surface-container-highest:#d4e4e1;
+  --color-outline-variant:          rgba(169, 180, 178, 0.2);
+  --color-on-surface-variant:       #4a5e5c;
+
+  /* Tipografía */
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body:     "Inter", sans-serif;
+
+  /* Radios — esquinas muy redondeadas */
+  --radius-sm:   0.75rem;
+  --radius-md:   1.25rem;
+  --radius-lg:   2rem;
+  --radius-xl:   3rem;
+  --radius-full: 9999px;
+
+  --shadow-editorial: 0 12px 40px rgba(42, 52, 51, 0.06);
+}
+
+/* ══════════════════════════════════════════
+   BASE
+══════════════════════════════════════════ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[var(--color-surface)] text-[var(--color-on-surface)];
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-headline);
+  }
+}
+
+/* ══════════════════════════════════════════
+   TIPOGRAFÍA
+══════════════════════════════════════════ */
+@layer components {
+  .text-headline-xl {
+    font-family: var(--font-headline);
+    @apply text-5xl md:text-7xl font-extrabold tracking-tighter leading-tight;
+  }
+  .text-headline-lg {
+    font-family: var(--font-headline);
+    @apply text-3xl md:text-5xl font-bold tracking-tight;
+  }
+  .text-headline-md {
+    font-family: var(--font-headline);
+    @apply text-2xl font-bold tracking-tight;
+  }
+  .text-body-lg  { @apply text-lg leading-relaxed; }
+  .text-body-md  { @apply text-base leading-relaxed; }
+  .text-body-sm  { @apply text-sm leading-relaxed; }
+  .text-label-lg { @apply text-sm font-semibold tracking-wide uppercase; }
+  .text-label-sm { @apply text-xs font-bold tracking-widest uppercase; }
+
+  /* ══ BOTONES ══════════════════════════════ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-bold
+           transition-all duration-200 active:scale-95
+           rounded-[var(--radius-full)];
+  }
+  .btn-sm  { @apply px-5 py-2 text-sm; }
+  .btn-md  { @apply px-7 py-3 text-sm; }
+  .btn-lg  { @apply px-10 py-4 text-base; }
+
+  .btn-primary {
+    @apply btn bg-[var(--color-primary)] text-[var(--color-on-primary)]
+           shadow-lg hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply btn bg-[var(--color-surface-container-highest)]
+           text-[var(--color-on-surface)] hover:opacity-80;
+  }
+  .btn-inverted {
+    @apply btn bg-white text-[#1A2421] hover:bg-gray-50 shadow-sm;
+  }
+  .btn-outlined {
+    @apply btn border-2 border-[var(--color-primary)]
+           text-[var(--color-primary)] hover:bg-[var(--color-primary-container)]/30;
+  }
+
+  /* ══ BARRA DE BÚSQUEDA ═══════════════════ */
+  .search-bar {
+    @apply flex items-center gap-3 px-5 py-3
+           bg-[var(--color-surface-container-lowest)]
+           border border-[var(--color-outline-variant)]
+           rounded-[var(--radius-full)]
+           shadow-sm focus-within:ring-2
+           focus-within:ring-[var(--color-primary)]/30
+           transition-all;
+  }
+  .search-bar input {
+    @apply bg-transparent border-none outline-none text-sm w-full
+           text-[var(--color-on-surface)]
+           placeholder:text-[var(--color-secondary)]/50;
+  }
+
+  /* ══ CARDS ═══════════════════════════════ */
+  .card {
+    @apply bg-[var(--color-surface-container-lowest)]
+           border border-[var(--color-outline-variant)]
+           rounded-[var(--radius-lg)]
+           shadow-[var(--shadow-editorial)]
+           transition-shadow duration-300;
+  }
+  .card:hover {
+    @apply shadow-xl;
+  }
+
+  /* ══ INPUTS ══════════════════════════════ */
+  .input-base {
+    @apply w-full bg-[var(--color-surface-container-low)]
+           border-none rounded-[var(--radius-md)]
+           px-5 py-4 text-sm font-medium
+           text-[var(--color-on-surface)]
+           placeholder:text-[var(--color-secondary)]/50
+           focus:ring-2 focus:ring-[var(--color-primary)]/30
+           outline-none transition-all;
+  }
+
+  /* ══ INDICADORES DE CARGA ════════════════ */
+  .loading-bar {
+    @apply h-1.5 rounded-full overflow-hidden
+           bg-[var(--color-surface-container-high)];
+  }
+  .loading-bar-fill {
+    @apply h-full rounded-full bg-[var(--color-primary)]
+           transition-all duration-700;
+  }
+
+  /* ══ BADGES / CHIPS ══════════════════════ */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1
+           rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider;
+  }
+  .badge-primary {
+    @apply badge bg-[var(--color-primary-container)] text-[var(--color-primary)];
+  }
+  .badge-secondary {
+    @apply badge bg-[var(--color-secondary-container)] text-[var(--color-secondary)];
+  }
+
+  /* ══ FAB ═════════════════════════════════ */
+  .fab {
+    @apply fixed bottom-8 right-8 z-50
+           w-16 h-16 rounded-[var(--radius-full)]
+           bg-[var(--color-primary)] text-[var(--color-on-primary)]
+           flex items-center justify-center
+           shadow-2xl hover:opacity-90 transition-all
+           active:scale-95;
+  }
+
+  /* ══ GLASSMORPHISM ═══════════════════════ */
+  .glass {
+    @apply backdrop-blur-xl border border-[var(--color-outline-variant)]
+           shadow-[var(--shadow-editorial)];
+  }
+}
+
+/* ══ Utilidades de layout ═════════════════ */
+.asymmetric-up   { @apply md:-translate-y-8; }
+.asymmetric-down { @apply md:translate-y-8;  }
