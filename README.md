@@ -1,16 +1,68 @@
-# React + Vite
+# Ethereal — Sistema de Reservas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma web para gestionar reservas en negocios de servicios (salones de belleza, spas, etc.). Permite a los usuarios descubrir negocios, hacer reservas online y gestionar sus citas, mientras los negocios administran su agenda, finanzas y comunicación con clientes desde un dashboard propio.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Funcionalidades principales
 
-## React Compiler
+- **Landing page** con buscador, negocios destacados y testimonios
+- **Autenticación** con email/contraseña y Google OAuth
+- **Descubrir negocios** con filtros y búsqueda lateral
+- **Reservas** — nueva reserva, checkout, reserva manual y listado de mis reservas
+- **Dashboard de negocio** — agenda, panel de reservas, estadísticas y finanzas con exportación a PDF
+- **Dashboard de usuario** — perfil, mis reservas, notificaciones y tickets de soporte
+- **Chat en tiempo real** entre usuario y negocio vía WebSockets
+- **Panel de administración** para gestión global
+- **Notificaciones** en tiempo real
+- **Páginas legales** — política de privacidad y términos de servicio
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tecnologías usadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Categoría | Tecnología |
+|---|---|
+| Framework UI | React 19 |
+| Build tool | Vite 7 |
+| Estilos | Tailwind CSS 3 |
+| Animaciones | Framer Motion, Anime.js |
+| Enrutamiento | React Router DOM 7 |
+| HTTP | Axios |
+| Tiempo real | Socket.io Client |
+| Gráficas | Recharts |
+| Exportar PDF | jsPDF + jsPDF-AutoTable |
+| Iconos | Lucide React |
+| Estado global | React Context API |
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+├── api/          # Configuración de axios y endpoints (auth, reservas, negocios, etc.)
+├── components/   # Componentes reutilizables (Navbar, Sidebar, Chat, Estadísticas...)
+├── context/      # AuthContext — estado de autenticación global
+├── hooks/        # Hooks personalizados (tema, título de página, socket de tickets)
+├── lib/          # Utilidades generales
+├── pages/        # Vistas de la app (Dashboard, Reservas, Admin, Perfil...)
+└── services/     # Lógica de servicios externos
+```
+
+---
+
+## Instalación y uso
+
+```bash
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
+npm run dev
+
+# Construir para producción
+npm run build
+```
+
+Requiere un archivo `.env` con las variables de entorno del backend (URL de la API, credenciales de Google OAuth, etc.).
